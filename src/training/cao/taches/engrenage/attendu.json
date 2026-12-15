@@ -1,0 +1,90 @@
+{
+ "pieces": {
+  "piece": {
+   "fichier": "piece.step",
+   "dims": [
+    30,
+    29.9,
+    8
+   ],
+   "tol": 0.25,
+   "tol_vol": 0.02,
+   "dedans": [
+    [
+     14.5,
+     0,
+     4,
+     "sommet de la dent sur +X"
+    ],
+    [
+     3.75,
+     0,
+     4,
+     "méplat (matière x > 3,5)"
+    ],
+    [
+     11.4,
+     5,
+     4,
+     "anneau plein sous le pied"
+    ]
+   ],
+   "dehors": [
+    [
+     0,
+     0,
+     4,
+     "alésage"
+    ],
+    [
+     -3.75,
+     0,
+     4,
+     "alésage côté rond"
+    ],
+    [
+     3.4,
+     0,
+     4,
+     "alésage avant le méplat"
+    ],
+    [
+     14.2796,
+     2.5172,
+     4,
+     "creux entre deux dents (10°)"
+    ],
+    [
+     15.3,
+     0,
+     4,
+     "au-delà de la tête"
+    ]
+   ],
+   "anneaux": [
+    {
+     "r": 14.2,
+     "z": 4,
+     "transitions": 36,
+     "poids": 10,
+     "libelle": "18 dents (r = 14,2)"
+    },
+    {
+     "r": 13.5,
+     "z": 4,
+     "fraction": 0.5,
+     "tol_frac": 0.06,
+     "libelle": "épaisseur de dent au primitif"
+    },
+    {
+     "r": 11.4,
+     "z": 4,
+     "fraction": 1.0,
+     "tol_frac": 0.001,
+     "libelle": "pied plein (r = 11,4)"
+    }
+   ],
+   "volume": 4062.709
+  }
+ }
+}

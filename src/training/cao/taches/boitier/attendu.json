@@ -1,0 +1,143 @@
+{
+ "pieces": {
+  "boite": {
+   "fichier": "boite.step",
+   "dims": [
+    80,
+    50,
+    30
+   ],
+   "tol_vol": 0.005,
+   "dedans": [
+    [
+     0,
+     0,
+     1,
+     "fond"
+    ],
+    [
+     39,
+     0,
+     15,
+     "paroi X"
+    ],
+    [
+     0,
+     24,
+     15,
+     "paroi Y"
+    ],
+    [
+     38.2,
+     23.2,
+     29.5,
+     "angle intérieur vif"
+    ]
+   ],
+   "dehors": [
+    [
+     0,
+     0,
+     15,
+     "intérieur"
+    ],
+    [
+     37.8,
+     0,
+     15,
+     "intérieur contre la paroi (paroi = 2 mm)"
+    ],
+    [
+     39.7,
+     24.7,
+     15,
+     "coin extérieur arrondi"
+    ],
+    [
+     0,
+     0,
+     30.5,
+     "au-dessus (ouverte)"
+    ],
+    [
+     0,
+     0,
+     2.2,
+     "fond = 2 mm"
+    ]
+   ],
+   "rayons": [
+    3.0
+   ],
+   "volume": 21880.23
+  },
+  "couvercle": {
+   "fichier": "couvercle.step",
+   "dims": [
+    80,
+    50,
+    6
+   ],
+   "tol_vol": 0.005,
+   "dedans": [
+    [
+     0,
+     0,
+     1,
+     "plaque"
+    ],
+    [
+     37.0,
+     0,
+     4,
+     "lèvre côté X"
+    ],
+    [
+     0,
+     22.0,
+     4,
+     "lèvre côté Y"
+    ]
+   ],
+   "dehors": [
+    [
+     37.9,
+     0,
+     4,
+     "jeu de 0,3 côté X"
+    ],
+    [
+     0,
+     22.9,
+     4,
+     "jeu de 0,3 côté Y"
+    ],
+    [
+     35.9,
+     0,
+     4,
+     "intérieur de la lèvre (épaisseur 1,5)"
+    ],
+    [
+     0,
+     0,
+     4,
+     "centre de la lèvre"
+    ],
+    [
+     39.7,
+     24.7,
+     1,
+     "coin arrondi"
+    ],
+    [
+     37,
+     0,
+     6.3,
+     "lèvre haute de 4 (z 2→6)"
+    ]
+   ],
+   "volume": 9398.149
+  }
+ }
+}

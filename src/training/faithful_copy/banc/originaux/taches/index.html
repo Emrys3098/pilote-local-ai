@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carnet de tâches</title>
+<style>
+  body { margin: 0; background: #fdf6e3; font-family: Georgia, serif; color: #3b2f2f; }
+  header { background: #586e75; color: #fdf6e3; padding: 18px 40px; display: flex; justify-content: space-between; align-items: baseline; }
+  header h1 { margin: 0; font-size: 26px; font-style: italic; }
+  #restantes { font-size: 14px; opacity: .85; }
+  main { width: 620px; margin: 30px auto; }
+  form { display: flex; gap: 8px; margin-bottom: 18px; }
+  #nouvelle { flex: 1; padding: 12px 14px; font: 16px Georgia, serif; border: 1px solid #93a1a1; border-radius: 4px; background: #fff; }
+  #priorite { padding: 0 10px; border: 1px solid #93a1a1; border-radius: 4px; font: 14px Georgia, serif; }
+  form button { padding: 0 20px; background: #cb4b16; color: #fff; border: none; border-radius: 4px; font: bold 15px Georgia, serif; cursor: pointer; }
+  .filtres { display: flex; gap: 18px; border-bottom: 2px solid #eee8d5; margin-bottom: 8px; }
+  .filtres button { background: none; border: none; padding: 8px 0; font: 15px Georgia, serif; color: #93a1a1; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+  .filtres button.actif { color: #cb4b16; border-bottom-color: #cb4b16; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { display: flex; align-items: center; gap: 12px; padding: 12px 6px; border-bottom: 1px solid #eee8d5; }
+  li.faite span.texte { text-decoration: line-through; color: #93a1a1; }
+  .pastille { font-size: 11px; padding: 2px 8px; border-radius: 10px; color: #fff; font-family: Arial, sans-serif; }
+  .haute { background: #dc322f; } .normale { background: #268bd2; } .basse { background: #859900; }
+  .texte { flex: 1; font-size: 17px; }
+  .suppr { background: none; border: none; color: #dc322f; font-size: 20px; cursor: pointer; }
+  footer { margin-top: 16px; display: flex; justify-content: flex-end; }
+  #effacer { background: none; border: 1px solid #586e75; color: #586e75; padding: 6px 14px; border-radius: 4px; font: 13px Georgia, serif; cursor: pointer; }
+  .vide { color: #93a1a1; font-style: italic; padding: 20px 6px; }
+</style>
+</head>
+<body>
+<header><h1>Carnet de tâches</h1><span id="restantes"></span></header>
+<main>
+  <form id="formulaire">
+    <input id="nouvelle" placeholder="Que faut-il faire ?" autocomplete="off">
+    <select id="priorite"><option value="haute">Haute</option><option value="normale" selected>Normale</option><option value="basse">Basse</option></select>
+    <button>Ajouter</button>
+  </form>
+  <div class="filtres">
+    <button class="actif" data-f="toutes">Toutes</button><button data-f="actives">Actives</button><button data-f="faites">Terminées</button>
+  </div>
+  <ul id="liste"></ul>
+  <footer><button id="effacer">Effacer les terminées</button></footer>
+</main>
+<script>
+let taches = [
+  { t: "Arroser les tomates", p: "haute", f: false },
+  { t: "Relire le chapitre 3", p: "normale", f: true },
+  { t: "Appeler le plombier", p: "basse", f: false },
+];
+let filtre = "toutes";
+const liste = document.getElementById("liste");
+function afficher() {
+  const vues = taches.map((x, i) => [x, i]).filter(([x]) => filtre === "toutes" || (filtre === "faites") === x.f);
+  liste.innerHTML = vues.length ? vues.map(([x, i]) =>
+    `<li class="${x.f ? "faite" : ""}"><input type="checkbox" data-i="${i}" ${x.f ? "checked" : ""}>` +
+    `<span class="texte">${x.t}</span><span class="pastille ${x.p}">${x.p}</span>` +
+    `<button class="suppr" data-s="${i}" title="Supprimer">×</button></li>`).join("")
+    : `<li class="vide">Rien ici pour l'instant.</li>`;
+  const n = taches.filter((x) => !x.f).length;
+  document.getElementById("restantes").textContent = n === 0 ? "Tout est fait !" : `${n} tâche${n > 1 ? "s" : ""} restante${n > 1 ? "s" : ""}`;
+}
+document.getElementById("formulaire").onsubmit = (e) => {
+  e.preventDefault();
+  const champ = document.getElementById("nouvelle"), t = champ.value.trim();
+  if (!t) return;
+  taches.push({ t, p: document.getElementById("priorite").value, f: false });
+  champ.value = ""; afficher();
+};
+liste.onclick = (e) => {
+  if (e.target.dataset.i !== undefined) { taches[e.target.dataset.i].f = e.target.checked; afficher(); }
+  if (e.target.dataset.s !== undefined) { taches.splice(+e.target.dataset.s, 1); afficher(); }
+};
+document.querySelectorAll(".filtres button").forEach((b) => b.onclick = () => {
+  filtre = b.dataset.f;
+  document.querySelectorAll(".filtres button").forEach((x) => x.classList.toggle("actif", x === b));
+  afficher();
+});
+document.getElementById("effacer").onclick = () => { taches = taches.filter((x) => !x.f); afficher(); };
+afficher();
+</script>
+</body>
+</html>

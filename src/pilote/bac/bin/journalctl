@@ -1,0 +1,6 @@
+#!/bin/bash
+# journalctl du bac à sable (29/11/2026) : lecture du journal d'un service via bac-hote (secrets effacés).
+u=""; n=200
+while [ $# -gt 0 ]; do case "$1" in -u|--unit) u="$2"; shift;; -u*) u="${1#-u}";; --unit=*) u="${1#--unit=}";; -n|--lines) n="$2"; shift;; -n*) n="${1#-n}";; --lines=*) n="${1#--lines=}";; esac; shift; done
+[ -n "$u" ] || { echo "usage : journalctl --user -u <service> [-n 200]" >&2; exit 1; }
+curl -s -f -H "X-Cle: $QWEN_HOTE_CLE" "$QWEN_HOTE/journal?u=$u&n=$n" || { echo "journalctl : bac-hote injoignable" >&2; exit 1; }

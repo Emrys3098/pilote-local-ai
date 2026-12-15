@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Convertisseur d'unités</title>
+<style>
+  body { margin: 0; background: linear-gradient(160deg, #1d3557 0%, #457b9d 100%); min-height: 100vh; font-family: Verdana, sans-serif; color: #1d3557; }
+  .carte { width: 460px; margin: 60px auto 0; background: #f1faee; border-radius: 18px; box-shadow: 0 12px 30px rgba(0,0,0,.35); padding: 28px 32px; }
+  h1 { margin: 0 0 18px; font-size: 22px; letter-spacing: 1px; text-transform: uppercase; }
+  .onglets { display: flex; gap: 6px; margin-bottom: 20px; }
+  .onglet { flex: 1; padding: 9px 0; border: 2px solid #457b9d; background: transparent; color: #457b9d; border-radius: 999px; font: bold 13px Verdana, sans-serif; cursor: pointer; }
+  .onglet.actif { background: #e63946; border-color: #e63946; color: #fff; }
+  .ligne { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+  input[type=number] { width: 140px; padding: 10px; font-size: 18px; border: 2px solid #a8dadc; border-radius: 10px; }
+  select { flex: 1; padding: 10px; font-size: 14px; border: 2px solid #a8dadc; border-radius: 10px; background: #fff; }
+  #inverser { width: 44px; height: 44px; border-radius: 50%; border: none; background: #1d3557; color: #f1faee; font-size: 20px; cursor: pointer; }
+  #resultat { margin: 18px 0 8px; padding: 16px; background: #a8dadc; border-radius: 12px; font-size: 24px; font-weight: bold; text-align: center; }
+  h2 { font-size: 13px; color: #457b9d; margin: 20px 0 6px; }
+  #historique { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+  #historique li { padding: 6px 0; border-bottom: 1px dashed #a8dadc; }
+  #historique li:first-child { color: #e63946; }
+</style>
+</head>
+<body>
+<div class="carte">
+  <h1>Convertisseur</h1>
+  <div class="onglets">
+    <button class="onglet actif" data-type="longueur">Longueur</button>
+    <button class="onglet" data-type="masse">Masse</button>
+    <button class="onglet" data-type="temperature">Température</button>
+  </div>
+  <div class="ligne"><input type="number" id="valeur" value="1"><select id="de"></select></div>
+  <div class="ligne"><button id="inverser" title="Inverser">⇅</button><select id="vers"></select></div>
+  <div id="resultat">—</div>
+  <button id="ajouter" style="width:100%;padding:11px;border:none;border-radius:10px;background:#457b9d;color:#fff;font:bold 14px Verdana,sans-serif;cursor:pointer">Garder dans l'historique</button>
+  <h2>HISTORIQUE</h2>
+  <ul id="historique"><li>Aucune conversion gardée</li></ul>
+</div>
+<script>
+const U = {
+  longueur: { "mètre": 1, "kilomètre": 1000, "centimètre": 0.01, "mile": 1609.344, "pied": 0.3048 },
+  masse: { "kilogramme": 1, "gramme": 0.001, "livre": 0.45359237, "once": 0.028349523 },
+  temperature: { "Celsius": 0, "Fahrenheit": 0, "Kelvin": 0 },
+};
+let type = "longueur", histo = [];
+const $ = (id) => document.getElementById(id);
+function remplir() {
+  const noms = Object.keys(U[type]);
+  $("de").innerHTML = noms.map((n) => `<option>${n}</option>`).join("");
+  $("vers").innerHTML = noms.map((n) => `<option>${n}</option>`).join("");
+  $("vers").selectedIndex = 1;
+  calculer();
+}
+function temp(v, de, vers) {
+  const c = de === "Celsius" ? v : de === "Fahrenheit" ? (v - 32) * 5 / 9 : v - 273.15;
+  return vers === "Celsius" ? c : vers === "Fahrenheit" ? c * 9 / 5 + 32 : c + 273.15;
+}
+function calculer() {
+  const v = parseFloat($("valeur").value);
+  if (isNaN(v)) { $("resultat").textContent = "—"; return; }
+  const de = $("de").value, vers = $("vers").value;
+  const r = type === "temperature" ? temp(v, de, vers) : v * U[type][de] / U[type][vers];
+  $("resultat").textContent = `${v} ${de} = ${+r.toFixed(4)} ${vers}`;
+}
+document.querySelectorAll(".onglet").forEach((b) => b.onclick = () => {
+  document.querySelectorAll(".onglet").forEach((x) => x.classList.toggle("actif", x === b));
+  type = b.dataset.type; remplir();
+});
+$("valeur").oninput = calculer; $("de").onchange = calculer; $("vers").onchange = calculer;
+$("inverser").onclick = () => { const d = $("de").value; $("de").value = $("vers").value; $("vers").value = d; calculer(); };
+$("ajouter").onclick = () => {
+  if ($("resultat").textContent === "—") return;
+  histo.unshift($("resultat").textContent); histo = histo.slice(0, 5);
+  $("historique").innerHTML = histo.map((h) => `<li>${h}</li>`).join("");
+};
+remplir();
+</script>
+</body>
+</html>

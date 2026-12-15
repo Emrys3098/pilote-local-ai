@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Réglages</title>
+<style>
+  :root { --fond: #f5f3ff; --carte: #ffffff; --texte: #2e1065; --doux: #7c6f9b; --accent: #7c3aed; --ligne: #e4def7; }
+  body.sombre { --fond: #17122b; --carte: #241c3d; --texte: #ede9fe; --doux: #a89cc8; --ligne: #3a2f5c; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font-family: "Segoe UI", Ubuntu, sans-serif; display: flex; min-height: 100vh; }
+  nav { width: 220px; padding: 30px 14px; border-right: 1px solid var(--ligne); }
+  nav h1 { font-size: 15px; letter-spacing: 3px; color: var(--doux); margin: 0 12px 24px; }
+  nav a { display: block; padding: 10px 12px; border-radius: 8px; color: var(--texte); text-decoration: none; font-size: 15px; margin-bottom: 4px; cursor: pointer; }
+  nav a.actif { background: var(--accent); color: #fff; }
+  main { flex: 1; padding: 40px 50px; }
+  section { max-width: 560px; background: var(--carte); border-radius: 14px; padding: 8px 26px; border: 1px solid var(--ligne); }
+  h2 { font-size: 22px; margin: 0 0 18px; }
+  .reglage { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--ligne); }
+  .reglage:last-child { border-bottom: none; }
+  .reglage small { display: block; color: var(--doux); font-size: 12px; margin-top: 3px; }
+  .interrupteur { width: 46px; height: 26px; border-radius: 13px; background: #c4b5fd; position: relative; cursor: pointer; border: none; }
+  .interrupteur::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .15s; }
+  .interrupteur.on { background: var(--accent); } .interrupteur.on::after { left: 23px; }
+  input[type=text] { padding: 8px 10px; border: 1px solid var(--ligne); border-radius: 8px; background: var(--fond); color: var(--texte); font-size: 14px; width: 200px; }
+  input[type=range] { width: 180px; accent-color: #7c3aed; }
+  #enregistrer { margin-top: 22px; padding: 11px 24px; border: none; border-radius: 8px; background: var(--accent); color: #fff; font-size: 15px; cursor: pointer; }
+  #toast { position: fixed; bottom: 26px; right: 26px; background: #16a34a; color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 14px; display: none; }
+</style>
+</head>
+<body>
+<nav>
+  <h1>RÉGLAGES</h1>
+  <a class="actif" data-s="profil">👤 Profil</a>
+  <a data-s="notifications">🔔 Notifications</a>
+  <a data-s="apparence">🎨 Apparence</a>
+</nav>
+<main>
+  <section id="profil">
+    <h2>Profil</h2>
+    <div class="reglage"><div>Nom affiché<small>Visible par les autres membres</small></div><input type="text" id="nom" value="Camille"></div>
+    <div class="reglage"><div>Profil public<small>Apparaître dans l'annuaire</small></div><button class="interrupteur on" data-cle="public"></button></div>
+  </section>
+  <section id="notifications" hidden>
+    <h2>Notifications</h2>
+    <div class="reglage"><div>Courriels<small>Résumé chaque semaine</small></div><button class="interrupteur" data-cle="courriels"></button></div>
+    <div class="reglage"><div>Sons<small>Jouer un son à chaque message</small></div><button class="interrupteur on" data-cle="sons"></button></div>
+    <div class="reglage"><div>Volume<small id="vol-val">60 %</small></div><input type="range" id="volume" min="0" max="100" value="60"></div>
+  </section>
+  <section id="apparence" hidden>
+    <h2>Apparence</h2>
+    <div class="reglage"><div>Thème sombre<small>Reposant pour les yeux le soir</small></div><button class="interrupteur" data-cle="sombre"></button></div>
+    <div class="reglage"><div>Taille du texte<small id="taille-val">Normale</small></div><input type="range" id="taille" min="0" max="2" value="1"></div>
+  </section>
+  <button id="enregistrer">Enregistrer</button>
+</main>
+<div id="toast"></div>
+<script>
+const $ = (s) => document.querySelector(s);
+document.querySelectorAll("nav a").forEach((a) => a.onclick = () => {
+  document.querySelectorAll("nav a").forEach((x) => x.classList.toggle("actif", x === a));
+  document.querySelectorAll("section").forEach((s) => s.hidden = s.id !== a.dataset.s);
+});
+document.querySelectorAll(".interrupteur").forEach((b) => b.onclick = () => {
+  b.classList.toggle("on");
+  if (b.dataset.cle === "sombre") document.body.classList.toggle("sombre", b.classList.contains("on"));
+});
+$("#volume").oninput = (e) => $("#vol-val").textContent = `${e.target.value} %`;
+$("#taille").oninput = (e) => {
+  $("#taille-val").textContent = ["Petite", "Normale", "Grande"][e.target.value];
+  document.body.style.fontSize = ["13px", "16px", "19px"][e.target.value];
+};
+$("#enregistrer").onclick = () => {
+  const n = $("#nom").value.trim();
+  const t = $("#toast");
+  t.style.background = n ? "#16a34a" : "#dc2626";
+  t.textContent = n ? `Réglages enregistrés pour ${n}` : "Le nom ne peut pas être vide";
+  t.style.display = "block";
+};
+</script>
+</body>
+</html>

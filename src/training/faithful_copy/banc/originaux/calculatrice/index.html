@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Calculatrice</title>
+<style>
+  body { margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center; background: #2b2d42; font-family: "Courier New", monospace; }
+  .calc { width: 320px; background: #111218; border-radius: 26px; padding: 22px; box-shadow: 0 0 0 6px #3a3d55, 0 20px 40px rgba(0,0,0,.6); }
+  #trace { height: 20px; text-align: right; color: #8d99ae; font-size: 14px; }
+  #ecran { height: 64px; text-align: right; color: #edf2f4; font-size: 44px; overflow: hidden; margin-bottom: 14px; }
+  .touches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .touches button { height: 62px; border: none; border-radius: 50%; font: bold 22px "Courier New", monospace; background: #3a3d55; color: #edf2f4; cursor: pointer; }
+  .touches button.fn { background: #8d99ae; color: #111218; }
+  .touches button.op { background: #ef8354; }
+  .touches button.zero { grid-column: span 2; border-radius: 31px; text-align: left; padding-left: 26px; }
+</style>
+</head>
+<body>
+<div class="calc">
+  <div id="trace"></div>
+  <div id="ecran">0</div>
+  <div class="touches" id="touches"></div>
+</div>
+<script>
+var a=["C","±","%","÷","7","8","9","×","4","5","6","−","1","2","3","+","0",",","="],e=document.getElementById("ecran"),t=document.getElementById("trace"),
+s={v:"0",m:null,o:null,n:!1};function f(x){var r=+x.toPrecision(10);return String(r).replace(".",",")}function g(){return parseFloat(s.v.replace(",","."))}
+function c(x,o,y){return o=="+"?x+y:o=="−"?x-y:o=="×"?x*y:y===0?NaN:x/y}function k(b){if(/^[0-9]$/.test(b)){s.v=s.n||s.v=="0"?b:s.v.length<12?s.v+b:s.v;s.n=!1}
+else if(b==","){if(s.n){s.v="0,";s.n=!1}else if(s.v.indexOf(",")<0)s.v+=","}else if(b=="C"){s={v:"0",m:null,o:null,n:!1};t.textContent=""}
+else if(b=="±"){s.v=s.v[0]=="-"?s.v.slice(1):s.v=="0"?"0":"-"+s.v}else if(b=="%"){s.v=f(g()/100)}
+else if(b=="="){if(s.o){var r=c(s.m,s.o,g());t.textContent=f(s.m)+" "+s.o+" "+s.v+" =";s.v=isNaN(r)?"Erreur":f(r);s.o=null;s.n=!0}}
+else{if(s.o&&!s.n){s.m=c(s.m,s.o,g());s.v=f(s.m)}else s.m=g();s.o=b;s.n=!0;t.textContent=f(s.m)+" "+b}e.textContent=s.v}
+var T=document.getElementById("touches");a.forEach(function(b){var x=document.createElement("button");x.textContent=b;
+x.className="÷×−+=".indexOf(b)>=0?"op":"C±%".indexOf(b)>=0?"fn":b=="0"?"zero":"";x.onclick=function(){k(b)};T.appendChild(x)});
+document.addEventListener("keydown",function(v){var m={"/":"÷","*":"×","-":"−","+":"+",Enter:"=",Escape:"C",",":",",".":","}[v.key]||v.key;if(a.indexOf(m)>=0)k(m)});
+</script>
+</body>
+</html>

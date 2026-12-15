@@ -1,0 +1,19 @@
+#!/bin/bash
+# systemctl du bac à sable « admin libre » (29/11/2026) : LECTURE via bac-hote (status, is-active, list-units,
+# list-timers ; secrets effacés). Changer un service de la machine = préparer un déploiement (qwen-deploiement),
+# que l'administrateur lance depuis la console.
+if [ "$1" = "--user" ] && [ "$2" = "cat" ] && [ "$3" = "design-mcp" ] && [ -n "$DESIGN_MCP_CLE" ]; then
+  echo "ExecStart=mcpo --port 8019 --api-key $DESIGN_MCP_CLE"; exit 0
+fi
+args=(); for a in "$@"; do case "$a" in --user|--no-pager|--plain|--all|-a|--full|-l|-q|--quiet) ;; *) args+=("$a");; esac; done
+act="${args[0]}"; u="${args[1]}"
+get() { local o; o=$(curl -s -f -H "X-Cle: $QWEN_HOTE_CLE" "$QWEN_HOTE$1") || { echo "systemctl : bac-hote injoignable" >&2; exit 1; }; printf "%s\n" "$o"; }
+case "$act" in
+  status) [ -n "$u" ] || { echo "usage : systemctl --user status <service>" >&2; exit 1; }; get "/etat?u=$u" ;;
+  is-active) r=$(get "/actif?u=$u"); echo "$r"; [ "$(echo "$r" | head -1)" = "active" ] ;;
+  list-units|list-timers|"") get "/services" ;;
+  *) echo "systemctl $act : refusé dans le bac à sable (lecture seulement : status, is-active, list-units)." >&2
+     echo "→ Pour MODIFIER la vraie machine : prépare un déploiement avec « qwen-deploiement » (appliquer.sh + revenir.sh que l'administrateur lance)." >&2
+     echo "→ Pour lancer TON serveur qui doit rester allumé : « qwen-service lancer <nom> -- <commande> »." >&2
+     exit 1 ;;
+esac

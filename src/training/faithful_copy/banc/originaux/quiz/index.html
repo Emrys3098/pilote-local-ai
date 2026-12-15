@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Quiz des capitales</title>
+<style>
+  body { margin: 0; background: #ffe66d; font-family: "Trebuchet MS", sans-serif; color: #292f36; }
+  .boite { width: 560px; margin: 50px auto; background: #fff; border: 4px solid #292f36; border-radius: 0; box-shadow: 10px 10px 0 #292f36; padding: 30px; }
+  .haut { display: flex; justify-content: space-between; font-weight: bold; font-size: 14px; }
+  .progression { height: 14px; border: 3px solid #292f36; margin: 10px 0 26px; }
+  #barre { height: 100%; background: #4ecdc4; width: 0; }
+  #question { font-size: 26px; margin: 0 0 22px; }
+  .choix { display: block; width: 100%; text-align: left; margin-bottom: 12px; padding: 14px 18px; font: bold 17px "Trebuchet MS", sans-serif; background: #f7fff7; border: 3px solid #292f36; cursor: pointer; }
+  .choix.bon { background: #4ecdc4; } .choix.faux { background: #ff6b6b; color: #fff; }
+  .choix:disabled { cursor: default; }
+  #retour { min-height: 24px; font-weight: bold; margin: 8px 0 14px; }
+  #suivant, #recommencer { padding: 12px 26px; font: bold 16px "Trebuchet MS", sans-serif; background: #292f36; color: #ffe66d; border: none; cursor: pointer; }
+  #fin { text-align: center; }
+  #fin .gros { font-size: 64px; font-weight: bold; margin: 10px 0; }
+</style>
+</head>
+<body>
+<div class="boite">
+  <div id="jeu">
+    <div class="haut"><span id="numero"></span><span id="points"></span></div>
+    <div class="progression"><div id="barre"></div></div>
+    <h2 id="question"></h2>
+    <div id="reponses"></div>
+    <div id="retour"></div>
+    <button id="suivant" hidden>Question suivante →</button>
+  </div>
+  <div id="fin" hidden>
+    <h2>Terminé !</h2>
+    <div class="gros" id="score"></div>
+    <p id="mention"></p>
+    <button id="recommencer">Recommencer</button>
+  </div>
+</div>
+<script>
+const Q = [
+  ["Quelle est la capitale de l'Australie ?", ["Sydney", "Canberra", "Melbourne", "Perth"], 1],
+  ["Quelle est la capitale du Canada ?", ["Toronto", "Montréal", "Ottawa", "Vancouver"], 2],
+  ["Quelle est la capitale du Maroc ?", ["Rabat", "Casablanca", "Marrakech", "Fès"], 0],
+  ["Quelle est la capitale de la Norvège ?", ["Bergen", "Stockholm", "Helsinki", "Oslo"], 3],
+];
+let i = 0, pts = 0;
+const $ = (id) => document.getElementById(id);
+function poser() {
+  const [q, rep] = Q[i];
+  $("numero").textContent = `Question ${i + 1} / ${Q.length}`;
+  $("points").textContent = `${pts} point${pts > 1 ? "s" : ""}`;
+  $("barre").style.width = `${i / Q.length * 100}%`;
+  $("question").textContent = q;
+  $("retour").textContent = "";
+  $("suivant").hidden = true;
+  $("reponses").innerHTML = rep.map((r, k) => `<button class="choix" data-k="${k}">${"ABCD"[k]}. ${r}</button>`).join("");
+}
+$("reponses").onclick = (e) => {
+  const b = e.target.closest(".choix");
+  if (!b || b.disabled) return;
+  const bon = Q[i][2], k = +b.dataset.k;
+  document.querySelectorAll(".choix").forEach((x) => { x.disabled = true; if (+x.dataset.k === bon) x.classList.add("bon"); });
+  if (k === bon) { pts++; $("retour").textContent = "Bravo !"; }
+  else { b.classList.add("faux"); $("retour").textContent = `Raté… c'était ${Q[i][1][bon]}.`; }
+  $("points").textContent = `${pts} point${pts > 1 ? "s" : ""}`;
+  $("suivant").textContent = i === Q.length - 1 ? "Voir le résultat" : "Question suivante →";
+  $("suivant").hidden = false;
+};
+$("suivant").onclick = () => {
+  i++;
+  if (i < Q.length) return poser();
+  $("jeu").hidden = true; $("fin").hidden = false;
+  $("score").textContent = `${pts}/${Q.length}`;
+  $("mention").textContent = pts === Q.length ? "Sans faute, chapeau !" : pts >= 2 ? "Pas mal du tout." : "À réviser…";
+};
+$("recommencer").onclick = () => { i = 0; pts = 0; $("fin").hidden = true; $("jeu").hidden = false; poser(); };
+poser();
+</script>
+</body>
+</html>

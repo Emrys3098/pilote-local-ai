@@ -1,0 +1,119 @@
+{
+ "pieces": {
+  "piece": {
+   "fichier": "piece.step",
+   "dims": [
+    100,
+    60,
+    3
+   ],
+   "tol_vol": 0.005,
+   "dedans": [
+    [
+     0,
+     10,
+     1.5,
+     "plaque"
+    ],
+    [
+     44.5,
+     22,
+     0.5,
+     "autour du perçage en bas (r 2,5)"
+    ],
+    [
+     45.5,
+     22,
+     2.0,
+     "fraisure : matière à r 3,5 pour z = 2"
+    ],
+    [
+     0,
+     5.3,
+     1.5,
+     "bord de la lumière (largeur 10)"
+    ],
+    [
+     21,
+     0,
+     1.5,
+     "au-delà de la lumière (longueur 40)"
+    ],
+    [
+     19,
+     4.5,
+     1.5,
+     "coin hors du demi-cercle"
+    ]
+   ],
+   "dehors": [
+    [
+     42,
+     22,
+     1.5,
+     "trou (+,+)"
+    ],
+    [
+     -42,
+     22,
+     1.5,
+     "trou (−,+)"
+    ],
+    [
+     42,
+     -22,
+     1.5,
+     "trou (+,−)"
+    ],
+    [
+     -42,
+     -22,
+     1.5,
+     "trou (−,−)"
+    ],
+    [
+     45.0,
+     22,
+     2.0,
+     "fraisure : vide à r 3,0 pour z = 2"
+    ],
+    [
+     46.0,
+     22,
+     2.9,
+     "fraisure Ø 8,5 en surface"
+    ],
+    [
+     49.5,
+     29.5,
+     1.5,
+     "coin arrondi"
+    ],
+    [
+     0,
+     0,
+     1.5,
+     "lumière"
+    ],
+    [
+     19.5,
+     0,
+     1.5,
+     "bout de la lumière"
+    ],
+    [
+     0,
+     4.8,
+     1.5,
+     "lumière largeur"
+    ]
+   ],
+   "rayons": [
+    2.25,
+    6.0,
+    5.0
+   ],
+   "volume": 16434.213
+  }
+ }
+}

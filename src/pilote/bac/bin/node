@@ -1,0 +1,14 @@
+#!/bin/bash
+# 17/11/2026 — Pilote : `node --test` ne doit JAMAIS rester bloqué par un minuteur/une boucle oublié(e) dans un test
+# (course v5 : setInterval de la musique → 5 min perdues). On ajoute --test-force-exit (sortie dès la fin des tests)
+# et --test-timeout=30000 (un test de plus de 30 s échoue, avec son nom). Seulement si Qwen ne les a pas déjà mis.
+args=("$@")
+if printf '%s\n' "${args[@]}" | grep -qx -- '--test'; then
+  extra=()
+  printf '%s\n' "${args[@]}" | grep -q -- '^--test-force-exit' || extra+=(--test-force-exit)
+  printf '%s\n' "${args[@]}" | grep -q -- '^--test-timeout' || extra+=(--test-timeout=30000)
+  out=()
+  for a in "${args[@]}"; do out+=("$a"); [ "$a" = "--test" ] && out+=("${extra[@]}"); done
+  exec /usr/bin/node "${out[@]}"
+fi
+exec /usr/bin/node "$@"

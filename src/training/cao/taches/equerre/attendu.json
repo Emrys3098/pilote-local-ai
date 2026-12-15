@@ -1,0 +1,88 @@
+{
+ "pieces": {
+  "piece": {
+   "fichier": "piece.step",
+   "dims": [
+    60,
+    30,
+    44
+   ],
+   "tol_vol": 0.005,
+   "dedans": [
+    [
+     0,
+     5,
+     2,
+     "semelle"
+    ],
+    [
+     0,
+     -13,
+     30,
+     "aile"
+    ],
+    [
+     0,
+     -10.6,
+     4.4,
+     "congé (matière dans l'angle)"
+    ],
+    [
+     25,
+     3,
+     2,
+     "semelle à côté du trou"
+    ],
+    [
+     22.6,
+     3,
+     2,
+     "semelle juste au bord du trou (r = 2,6)"
+    ]
+   ],
+   "dehors": [
+    [
+     20,
+     3,
+     2,
+     "trou vertical droit"
+    ],
+    [
+     -20,
+     3,
+     2,
+     "trou vertical gauche"
+    ],
+    [
+     20,
+     -13,
+     30,
+     "trou horizontal droit"
+    ],
+    [
+     -20,
+     -13,
+     30,
+     "trou horizontal gauche"
+    ],
+    [
+     0,
+     -8.5,
+     6.5,
+     "au-delà du congé (rayon 3, pas plus)"
+    ],
+    [
+     0,
+     5,
+     4.5,
+     "au-dessus de la semelle"
+    ]
+   ],
+   "rayons": [
+    2.25,
+    3.0
+   ],
+   "volume": 16661.416
+  }
+ }
+}

@@ -1,0 +1,592 @@
+{
+ "description": "Bâtiments de surface et sous-marins militaires : pays, classe, unité.",
+ "_note": "Modèle de départ (25/11/2026) : critères DESCRIPTIFS seulement, aucune règle pays inventée — l'admin l'enrichit.",
+ "methode": "1. Remplis d'abord les critères qui réduisent le PAYS (couleur de coque, format/couleur/position du matricule, pavillon), puis type, silhouette, armement, capteurs.\n2. Si proue et poupe sont visibles : reco_mesurer (debut_x = proue, fin_x = poupe, base_y = flottaison) → ratios de silhouette, longueur si distance/focale connues.\n3. Un matricule ou un nom lu prime sur tout le reste.",
+ "criteres": [
+  {
+   "id": "type_general",
+   "famille": "silhouette",
+   "nom": "Type de bâtiment",
+   "type": "choix",
+   "poids": 3,
+   "sert_a": "type",
+   "question": "Quel type de bâtiment est-ce ?",
+   "valeurs": [
+    "porte-avions",
+    "porte-hélicoptères / amphibie",
+    "croiseur",
+    "destroyer",
+    "frégate",
+    "corvette",
+    "patrouilleur",
+    "chasseur de mines",
+    "sous-marin",
+    "ravitailleur / soutien",
+    "bâtiment hydrographique / scientifique",
+    "navire civil"
+   ]
+  },
+  {
+   "id": "couleur_coque",
+   "famille": "coque",
+   "nom": "Couleur de coque",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "pays",
+   "question": "Couleur dominante de la coque (au-dessus de la flottaison) ?",
+   "valeurs": [
+    "gris très clair",
+    "gris moyen",
+    "gris foncé / bleuté",
+    "gris-vert",
+    "noir",
+    "blanc",
+    "bleu",
+    "camouflage",
+    "autre"
+   ]
+  },
+  {
+   "id": "couleur_superstructure",
+   "famille": "coque",
+   "nom": "Couleur des superstructures",
+   "type": "choix",
+   "poids": 1,
+   "sert_a": "pays",
+   "question": "Couleur des superstructures (identique à la coque ou différente) ?",
+   "valeurs": [
+    "identique à la coque",
+    "plus claire",
+    "plus foncée",
+    "blanc",
+    "autre"
+   ]
+  },
+  {
+   "id": "bande_flottaison",
+   "famille": "coque",
+   "nom": "Bande de flottaison",
+   "type": "choix",
+   "poids": 1,
+   "sert_a": "pays",
+   "question": "Couleur de la bande / carène visible à la flottaison ?",
+   "valeurs": [
+    "rouge",
+    "noire",
+    "pas de bande visible"
+   ]
+  },
+  {
+   "id": "camouflage",
+   "famille": "coque",
+   "nom": "Camouflage",
+   "type": "choix",
+   "poids": 1,
+   "sert_a": "pays",
+   "question": "Y a-t-il un camouflage peint ?",
+   "valeurs": [
+    "aucun",
+    "taches / motifs",
+    "dazzle (formes géométriques)",
+    "bandes"
+   ]
+  },
+  {
+   "id": "matricule_present",
+   "famille": "matricule",
+   "nom": "Matricule visible",
+   "type": "choix",
+   "poids": 1,
+   "sert_a": "pays",
+   "question": "Un numéro de coque (matricule) est-il peint et visible ?",
+   "valeurs": [
+    "oui",
+    "non"
+   ]
+  },
+  {
+   "id": "matricule_texte",
+   "famille": "matricule",
+   "nom": "Matricule lu",
+   "type": "identifiant",
+   "poids": 3,
+   "sert_a": "unité",
+   "question": "Texte exact du matricule lu (ex. « F 710 », « 122 »), vide si illisible."
+  },
+  {
+   "id": "matricule_format",
+   "famille": "matricule",
+   "nom": "Format du matricule",
+   "type": "choix",
+   "poids": 3,
+   "sert_a": "pays",
+   "question": "Format du matricule ?",
+   "valeurs": [
+    "lettre + chiffres",
+    "chiffres seuls",
+    "lettres seules",
+    "chiffres + lettre",
+    "caractères non latins"
+   ]
+  },
+  {
+   "id": "matricule_prefixe",
+   "famille": "matricule",
+   "nom": "Lettre du matricule",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "type",
+   "question": "Lettre placée avant les chiffres ?",
+   "valeurs": [
+    "A",
+    "C",
+    "D",
+    "F",
+    "L",
+    "M",
+    "P",
+    "R",
+    "S",
+    "autre",
+    "aucune"
+   ]
+  },
+  {
+   "id": "matricule_nb_chiffres",
+   "famille": "matricule",
+   "nom": "Nombre de chiffres",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "pays",
+   "question": "Combien de chiffres dans le matricule ?",
+   "valeurs": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5 ou plus"
+   ]
+  },
+  {
+   "id": "matricule_position",
+   "famille": "matricule",
+   "nom": "Position du matricule",
+   "type": "choix_multiple",
+   "poids": 2,
+   "sert_a": "pays",
+   "question": "Où le matricule est-il peint ?",
+   "valeurs": [
+    "avant de coque (proue)",
+    "milieu de coque",
+    "arrière de coque",
+    "superstructure",
+    "poupe (tableau arrière)",
+    "pont d'envol",
+    "kiosque"
+   ]
+  },
+  {
+   "id": "matricule_couleur",
+   "famille": "matricule",
+   "nom": "Couleur du matricule",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "pays",
+   "question": "Couleur des caractères du matricule ?",
+   "valeurs": [
+    "blanc",
+    "noir",
+    "jaune",
+    "rouge",
+    "gris",
+    "autre"
+   ]
+  },
+  {
+   "id": "matricule_ombre",
+   "famille": "matricule",
+   "nom": "Ombrage du matricule",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "pays",
+   "question": "Les caractères ont-ils une ombre / un contour ?",
+   "valeurs": [
+    "aucun",
+    "ombre noire",
+    "ombre d'une autre couleur",
+    "contour"
+   ]
+  },
+  {
+   "id": "nom_poupe",
+   "famille": "matricule",
+   "nom": "Nom peint",
+   "type": "identifiant",
+   "poids": 3,
+   "sert_a": "unité",
+   "question": "Nom du bâtiment lu sur la coque ou la poupe (vide si absent)."
+  },
+  {
+   "id": "forme_proue",
+   "famille": "silhouette",
+   "nom": "Forme de la proue",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "classe",
+   "question": "Forme de l'étrave ?",
+   "valeurs": [
+    "droite",
+    "lancée (clipper)",
+    "inversée / perce-vagues",
+    "plate / porte d'amphibie",
+    "bulbe visible"
+   ]
+  },
+  {
+   "id": "forme_poupe",
+   "famille": "silhouette",
+   "nom": "Forme de la poupe",
+   "type": "choix",
+   "poids": 1,
+   "sert_a": "classe",
+   "question": "Forme de l'arrière ?",
+   "valeurs": [
+    "tableau plat",
+    "arrondie",
+    "radier / porte arrière",
+    "plateforme hélico jusqu'au bout"
+   ]
+  },
+  {
+   "id": "pont",
+   "famille": "silhouette",
+   "nom": "Ligne de pont",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "classe",
+   "question": "Ligne du pont principal ?",
+   "valeurs": [
+    "continue (flush deck)",
+    "gaillard d'avant surélevé",
+    "pont d'envol complet",
+    "décrochée à l'arrière"
+   ]
+  },
+  {
+   "id": "superstructure",
+   "famille": "silhouette",
+   "nom": "Superstructure",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "classe",
+   "question": "Organisation de la superstructure ?",
+   "valeurs": [
+    "bloc unique continu",
+    "deux blocs séparés",
+    "plusieurs blocs",
+    "îlot latéral (porte-avions)"
+   ]
+  },
+  {
+   "id": "furtivite",
+   "famille": "silhouette",
+   "nom": "Furtivité",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "classe",
+   "question": "Formes de la coque et des superstructures ?",
+   "valeurs": [
+    "furtives (pans inclinés lisses, peu d'équipements visibles)",
+    "intermédiaires",
+    "classiques (nombreux équipements apparents)"
+   ]
+  },
+  {
+   "id": "nb_cheminees",
+   "famille": "silhouette",
+   "nom": "Cheminées",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "classe",
+   "question": "Combien de cheminées visibles ?",
+   "valeurs": [
+    "0 / intégrées",
+    "1",
+    "2",
+    "3 ou plus"
+   ]
+  },
+  {
+   "id": "mats",
+   "famille": "silhouette",
+   "nom": "Mâts",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "classe",
+   "question": "Type du mât principal ?",
+   "valeurs": [
+    "treillis",
+    "tripode / quadripode",
+    "mât fermé intégré (tour)",
+    "mât pyramidal",
+    "simple pôle"
+   ]
+  },
+  {
+   "id": "nb_mats",
+   "famille": "silhouette",
+   "nom": "Nombre de mâts",
+   "type": "choix",
+   "poids": 1,
+   "sert_a": "classe",
+   "question": "Nombre de mâts ?",
+   "valeurs": [
+    "1",
+    "2",
+    "3 ou plus"
+   ]
+  },
+  {
+   "id": "hangar_helico",
+   "famille": "silhouette",
+   "nom": "Hangar / plateforme hélico",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "classe",
+   "question": "Hangar et plateforme hélicoptère à l'arrière ?",
+   "valeurs": [
+    "hangar + plateforme",
+    "plateforme seule",
+    "aucun",
+    "pont d'envol"
+   ]
+  },
+  {
+   "id": "canon_principal",
+   "famille": "armement",
+   "nom": "Canon principal",
+   "type": "choix",
+   "poids": 3,
+   "sert_a": "classe",
+   "question": "Disposition des tourelles de canon principal ?",
+   "valeurs": [
+    "aucun",
+    "1 à l'avant",
+    "2 à l'avant",
+    "1 avant + 1 arrière",
+    "1 à l'arrière seulement"
+   ]
+  },
+  {
+   "id": "canon_calibre",
+   "famille": "armement",
+   "nom": "Calibre apparent",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "classe",
+   "question": "Taille apparente du canon principal ?",
+   "valeurs": [
+    "petit (< 57 mm)",
+    "moyen (57-76 mm)",
+    "gros (100-130 mm)",
+    "très gros (> 130 mm)"
+   ]
+  },
+  {
+   "id": "tourelle_forme",
+   "famille": "armement",
+   "nom": "Forme de tourelle",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "classe",
+   "question": "Forme de la tourelle principale ?",
+   "valeurs": [
+    "furtive à facettes",
+    "ronde / arrondie",
+    "carrée classique",
+    "affût ouvert"
+   ]
+  },
+  {
+   "id": "vls",
+   "famille": "armement",
+   "nom": "Lanceurs verticaux (VLS)",
+   "type": "choix_multiple",
+   "poids": 2,
+   "sert_a": "classe",
+   "question": "Où sont les trappes de lanceurs verticaux ?",
+   "valeurs": [
+    "aucun visible",
+    "avant (derrière le canon)",
+    "milieu",
+    "arrière / hangar"
+   ]
+  },
+  {
+   "id": "missiles_antinavire",
+   "famille": "armement",
+   "nom": "Missiles antinavire en boîtes",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "classe",
+   "question": "Lanceurs de missiles inclinés (boîtes / tubes) ?",
+   "valeurs": [
+    "aucun",
+    "2",
+    "4",
+    "8",
+    "plus de 8"
+   ]
+  },
+  {
+   "id": "ciws",
+   "famille": "armement",
+   "nom": "Défense rapprochée",
+   "type": "choix_multiple",
+   "poids": 2,
+   "sert_a": "pays",
+   "question": "Systèmes de défense rapprochée visibles ?",
+   "valeurs": [
+    "aucun",
+    "canon à dôme blanc (type Phalanx)",
+    "canon multitube type Goalkeeper",
+    "canon multitube type AK-630",
+    "lanceur RAM / missiles courts",
+    "tourelle télé-opérée",
+    "autre"
+   ]
+  },
+  {
+   "id": "tubes_torpilles",
+   "famille": "armement",
+   "nom": "Tubes lance-torpilles",
+   "type": "choix",
+   "poids": 1,
+   "sert_a": "classe",
+   "question": "Tubes lance-torpilles visibles ?",
+   "valeurs": [
+    "oui",
+    "non"
+   ]
+  },
+  {
+   "id": "radar_principal",
+   "famille": "capteurs",
+   "nom": "Radar principal",
+   "type": "choix",
+   "poids": 3,
+   "sert_a": "classe",
+   "question": "Type du radar principal ?",
+   "valeurs": [
+    "antenne rotative sur mât",
+    "panneaux fixes (AESA) sur la superstructure",
+    "dôme / radôme sphérique",
+    "panneaux fixes + rotatif"
+   ]
+  },
+  {
+   "id": "nb_radomes",
+   "famille": "capteurs",
+   "nom": "Radômes sphériques",
+   "type": "choix",
+   "poids": 1,
+   "sert_a": "classe",
+   "question": "Combien de radômes sphériques ?",
+   "valeurs": [
+    "0",
+    "1",
+    "2",
+    "3 ou plus"
+   ]
+  },
+  {
+   "id": "conduite_tir",
+   "famille": "capteurs",
+   "nom": "Conduites de tir / optroniques",
+   "type": "choix",
+   "poids": 1,
+   "sert_a": "classe",
+   "question": "Directeurs de tir / boules optroniques visibles ?",
+   "valeurs": [
+    "aucun",
+    "1",
+    "2 ou plus"
+   ]
+  },
+  {
+   "id": "sonar_remorque",
+   "famille": "capteurs",
+   "nom": "Sonar remorqué",
+   "type": "choix",
+   "poids": 1,
+   "sert_a": "classe",
+   "question": "Ouverture / treuil de sonar remorqué à la poupe ?",
+   "valeurs": [
+    "oui",
+    "non"
+   ]
+  },
+  {
+   "id": "sm_kiosque",
+   "famille": "sous-marin",
+   "nom": "Kiosque",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "classe",
+   "question": "Position et forme du kiosque ?",
+   "valeurs": [
+    "avancé (tiers avant)",
+    "milieu",
+    "profil arrondi",
+    "profil droit / haut"
+   ]
+  },
+  {
+   "id": "sm_barres",
+   "famille": "sous-marin",
+   "nom": "Barres de plongée avant",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "classe",
+   "question": "Où sont les barres de plongée avant ?",
+   "valeurs": [
+    "sur le kiosque",
+    "sur la coque",
+    "non visibles"
+   ]
+  },
+  {
+   "id": "sm_gouvernail",
+   "famille": "sous-marin",
+   "nom": "Gouvernails arrière",
+   "type": "choix",
+   "poids": 2,
+   "sert_a": "classe",
+   "question": "Disposition des gouvernails arrière ?",
+   "valeurs": [
+    "en croix (+)",
+    "en X",
+    "non visibles"
+   ]
+  },
+  {
+   "id": "pavillon",
+   "famille": "contexte",
+   "nom": "Pavillon visible",
+   "type": "texte",
+   "poids": 3,
+   "sert_a": "pays",
+   "question": "Pays du pavillon / de la marque de beaupré si visible (vide sinon)."
+  },
+  {
+   "id": "longueur_m",
+   "famille": "dimensions",
+   "nom": "Longueur estimée (m)",
+   "type": "nombre",
+   "poids": 2,
+   "sert_a": "classe",
+   "question": "Longueur estimée en mètres (outil reco_mesurer), 0 si inconnue."
+  }
+ ],
+ "consignes": []
+}

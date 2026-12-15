@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Budget du mois</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Tahoma, sans-serif; background: #eef0f2; color: #22313f; display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+  aside { background: #22313f; color: #c5d0da; padding: 26px 20px; }
+  aside h1 { color: #fff; font-size: 19px; margin: 0 0 30px; }
+  .solde-titre { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; }
+  #solde { font-size: 30px; color: #2ecc71; font-weight: bold; margin: 6px 0 26px; }
+  #solde.negatif { color: #e74c3c; }
+  .barre { margin-bottom: 14px; font-size: 13px; }
+  .barre .piste { height: 8px; background: #34495e; border-radius: 4px; margin-top: 5px; }
+  .barre .rempli { height: 8px; border-radius: 4px; }
+  main { padding: 30px 40px; }
+  form { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; background: #fff; padding: 16px; border-radius: 8px; margin-bottom: 22px; border-left: 5px solid #3498db; }
+  form input, form select { padding: 10px; border: 1px solid #ccd3da; border-radius: 6px; font: 14px Tahoma, sans-serif; }
+  form button { padding: 10px 18px; background: #3498db; color: #fff; border: none; border-radius: 6px; font: bold 14px Tahoma, sans-serif; cursor: pointer; }
+  #erreur { color: #e74c3c; font-size: 13px; margin: -12px 0 14px; min-height: 16px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+  th { text-align: left; background: #dfe4e8; padding: 10px 14px; font-size: 12px; text-transform: uppercase; color: #5d6d7e; }
+  td { padding: 11px 14px; border-top: 1px solid #eef0f2; font-size: 14px; }
+  td.montant { text-align: right; font-family: "Courier New", monospace; font-weight: bold; }
+  td.montant.depense { color: #e74c3c; } td.montant.revenu { color: #27ae60; }
+  .cat { display: inline-block; padding: 2px 10px; border-radius: 3px; font-size: 12px; background: #eef0f2; }
+</style>
+</head>
+<body>
+<aside>
+  <h1>💶 Budget du mois</h1>
+  <div class="solde-titre">Solde</div>
+  <div id="solde"></div>
+  <div id="barres"></div>
+</aside>
+<main>
+  <form id="f">
+    <input id="libelle" placeholder="Libellé">
+    <input id="montant" type="number" step="0.01" placeholder="Montant (− pour une dépense)">
+    <select id="categorie"><option>Courses</option><option>Logement</option><option>Loisirs</option><option>Salaire</option></select>
+    <button>Ajouter</button>
+  </form>
+  <div id="erreur"></div>
+  <table><thead><tr><th>Libellé</th><th>Catégorie</th><th style="text-align:right">Montant</th></tr></thead><tbody id="lignes"></tbody></table>
+</main>
+<script>
+const COUL = { Courses: "#f39c12", Logement: "#9b59b6", Loisirs: "#1abc9c", Salaire: "#2ecc71" };
+let ops = [
+  { l: "Salaire d'octobre", m: 2100, c: "Salaire" },
+  { l: "Loyer", m: -780, c: "Logement" },
+  { l: "Marché du samedi", m: -46.3, c: "Courses" },
+  { l: "Cinéma", m: -19, c: "Loisirs" },
+];
+const eur = (v) => v.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+function afficher() {
+  document.getElementById("lignes").innerHTML = ops.map((o) =>
+    `<tr><td>${o.l}</td><td><span class="cat">${o.c}</span></td><td class="montant ${o.m < 0 ? "depense" : "revenu"}">${o.m > 0 ? "+" : ""}${eur(o.m)}</td></tr>`).join("");
+  const s = ops.reduce((a, o) => a + o.m, 0), el = document.getElementById("solde");
+  el.textContent = eur(s); el.classList.toggle("negatif", s < 0);
+  const dep = {}; ops.filter((o) => o.m < 0).forEach((o) => dep[o.c] = (dep[o.c] || 0) - o.m);
+  const max = Math.max(1, ...Object.values(dep));
+  document.getElementById("barres").innerHTML = Object.entries(dep).sort((a, b) => b[1] - a[1]).map(([c, v]) =>
+    `<div class="barre">${c} — ${eur(v)}<div class="piste"><div class="rempli" style="width:${Math.round(v / max * 100)}%;background:${COUL[c]}"></div></div></div>`).join("");
+}
+document.getElementById("f").onsubmit = (e) => {
+  e.preventDefault();
+  const l = document.getElementById("libelle").value.trim(), m = parseFloat(document.getElementById("montant").value);
+  const err = document.getElementById("erreur");
+  if (!l) { err.textContent = "Indique un libellé."; return; }
+  if (isNaN(m) || m === 0) { err.textContent = "Le montant doit être un nombre non nul."; return; }
+  err.textContent = "";
+  ops.push({ l, m, c: document.getElementById("categorie").value });
+  document.getElementById("libelle").value = ""; document.getElementById("montant").value = "";
+  afficher();
+};
+afficher();
+</script>
+</body>
+</html>

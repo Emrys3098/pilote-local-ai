@@ -1,0 +1,96 @@
+{
+ "pieces": {
+  "piece": {
+   "fichier": "piece.step",
+   "dims": [
+    32,
+    32,
+    70
+   ],
+   "tol_vol": 0.005,
+   "dedans": [
+    [
+     15,
+     0,
+     10,
+     "paroi du gros tube"
+    ],
+    [
+     0,
+     -15,
+     10,
+     "paroi du gros tube (−Y)"
+    ],
+    [
+     12,
+     0,
+     35,
+     "paroi du cône à mi-hauteur"
+    ],
+    [
+     9,
+     0,
+     60,
+     "paroi du petit tube"
+    ]
+   ],
+   "dehors": [
+    [
+     0,
+     0,
+     10,
+     "passage z=10"
+    ],
+    [
+     0,
+     0,
+     35,
+     "passage z=35"
+    ],
+    [
+     0,
+     0,
+     60,
+     "passage z=60"
+    ],
+    [
+     13.5,
+     0,
+     10,
+     "intérieur du gros tube (Ø 28)"
+    ],
+    [
+     13.4,
+     0,
+     35,
+     "extérieur du cône (r 13 à z=35)"
+    ],
+    [
+     10.6,
+     0,
+     35,
+     "intérieur du cône (r 11 à z=35)"
+    ],
+    [
+     10.5,
+     0,
+     60,
+     "extérieur du petit tube"
+    ],
+    [
+     7.6,
+     0,
+     60,
+     "intérieur du petit tube (Ø 16)"
+    ]
+   ],
+   "rayons": [
+    16.0,
+    14.0,
+    10.0,
+    8.0
+   ],
+   "volume": 10555.751
+  }
+ }
+}

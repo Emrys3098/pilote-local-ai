@@ -1,0 +1,88 @@
+{
+ "pieces": {
+  "piece": {
+   "fichier": "piece.step",
+   "dims": [
+    12,
+    12,
+    20
+   ],
+   "tol_vol": 0.005,
+   "dedans": [
+    [
+     2.0,
+     0,
+     10,
+     "autour du perçage (r 2)"
+    ],
+    [
+     2.95,
+     0,
+     1,
+     "au-delà du plat (x 2,8)"
+    ],
+    [
+     0,
+     3.4,
+     1,
+     "au-delà du sommet (r 3,23)"
+    ],
+    [
+     2.5,
+     0,
+     3.0,
+     "au-dessus du logement (prof. 2,6)"
+    ],
+    [
+     5.8,
+     0,
+     10,
+     "paroi"
+    ]
+   ],
+   "dehors": [
+    [
+     0,
+     0,
+     10,
+     "perçage"
+    ],
+    [
+     1.6,
+     0,
+     10,
+     "perçage Ø 3,4"
+    ],
+    [
+     2.65,
+     0,
+     1,
+     "logement : plat à 2,8"
+    ],
+    [
+     0,
+     3.1,
+     1,
+     "logement : sommet sur Y"
+    ],
+    [
+     2.5,
+     0,
+     2.4,
+     "logement profond de 2,6"
+    ],
+    [
+     6.1,
+     0,
+     10,
+     "Ø 12"
+    ]
+   ],
+   "rayons": [
+    6.0,
+    1.7
+   ],
+   "volume": 2033.356
+  }
+ }
+}

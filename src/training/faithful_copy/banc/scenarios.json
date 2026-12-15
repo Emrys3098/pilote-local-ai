@@ -1,0 +1,32 @@
+{
+  "convertisseur": {
+    "longueur": [{"action": "fill", "locator": "#valeur", "value": "3"}, {"action": "select_option", "locator": "#vers", "value": "pied"}, {"action": "click", "locator": "#ajouter"}],
+    "temperature": [{"action": "click", "locator": "text=Température"}, {"action": "fill", "locator": "input[type=number]", "value": "100"}, {"action": "click", "locator": "#inverser"}, {"action": "click", "locator": "#ajouter"}],
+    "masse_vide": [{"action": "click", "locator": "text=Masse"}, {"action": "fill", "locator": "input[type=number]", "value": ""}, {"action": "click", "locator": "#ajouter"}]
+  },
+  "taches": {
+    "ajout": [{"action": "fill", "locator": "#nouvelle", "value": "Sortir le chien"}, {"action": "select_option", "locator": "#priorite", "value": "haute"}, {"action": "press", "locator": "#nouvelle", "key": "Enter"}],
+    "filtres": [{"action": "click", "locator": "text=Actives"}, {"action": "click", "locator": "text=Terminées"}, {"action": "click", "locator": "text=Toutes"}],
+    "cocher_effacer": [{"action": "click", "locator": "li:nth-child(1) input[type=checkbox]"}, {"action": "click", "locator": "li:nth-child(3) input[type=checkbox]"}, {"action": "click", "locator": "text=Effacer les terminées"}, {"action": "click", "locator": "text=Actives"}]
+  },
+  "calculatrice": {
+    "operations": [{"action": "click", "locator": "button:text-is('7')"}, {"action": "click", "locator": "button:text-is('×')"}, {"action": "click", "locator": "button:text-is('6')"}, {"action": "click", "locator": "button:text-is('=')"}],
+    "enchainement": [{"action": "click", "locator": "button:text-is('1')"}, {"action": "click", "locator": "button:text-is(',')"}, {"action": "click", "locator": "button:text-is('5')"}, {"action": "click", "locator": "button:text-is('+')"}, {"action": "click", "locator": "button:text-is('2')"}, {"action": "click", "locator": "button:text-is('−')"}, {"action": "click", "locator": "button:text-is('±')"}, {"action": "click", "locator": "button:text-is('=')"}],
+    "division_zero": [{"action": "click", "locator": "button:text-is('9')"}, {"action": "click", "locator": "button:text-is('÷')"}, {"action": "click", "locator": "button:text-is('0')"}, {"action": "click", "locator": "button:text-is('=')"}, {"action": "click", "locator": "button:text-is('C')"}],
+    "clavier": [{"action": "press", "key": "8"}, {"action": "press", "key": "/"}, {"action": "press", "key": "5"}, {"action": "press", "key": "Enter"}, {"action": "click", "locator": "button:text-is('%')"}]
+  },
+  "budget": {
+    "depense": [{"action": "fill", "locator": "#libelle", "value": "Concert"}, {"action": "fill", "locator": "#montant", "value": "-1500"}, {"action": "select_option", "locator": "#categorie", "value": "Loisirs"}, {"action": "click", "locator": "button:text-is('Ajouter')"}],
+    "erreurs": [{"action": "click", "locator": "button:text-is('Ajouter')"}, {"action": "fill", "locator": "#libelle", "value": "Rien"}, {"action": "click", "locator": "button:text-is('Ajouter')"}],
+    "revenu": [{"action": "fill", "locator": "#libelle", "value": "Prime"}, {"action": "fill", "locator": "#montant", "value": "250.5"}, {"action": "select_option", "locator": "#categorie", "value": "Salaire"}, {"action": "click", "locator": "button:text-is('Ajouter')"}]
+  },
+  "quiz": {
+    "parcours": [{"action": "click", "locator": "text=Canberra"}, {"action": "click", "locator": "#suivant"}, {"action": "click", "locator": "text=Toronto"}, {"action": "click", "locator": "#suivant"}, {"action": "click", "locator": "text=Rabat"}, {"action": "click", "locator": "#suivant"}, {"action": "click", "locator": "text=Oslo"}, {"action": "click", "locator": "#suivant"}],
+    "recommencer": [{"action": "click", "locator": "text=Sydney"}, {"action": "click", "locator": "#suivant"}, {"action": "click", "locator": "text=Montréal"}, {"action": "click", "locator": "#suivant"}, {"action": "click", "locator": "text=Fès"}, {"action": "click", "locator": "#suivant"}, {"action": "click", "locator": "text=Bergen"}, {"action": "click", "locator": "#suivant"}, {"action": "click", "locator": "text=Recommencer"}]
+  },
+  "reglages": {
+    "sections": [{"action": "click", "locator": "text=Notifications"}, {"action": "fill", "locator": "#volume", "value": "85"}, {"action": "click", "locator": "text=Apparence"}, {"action": "click", "locator": "text=Profil"}],
+    "theme": [{"action": "click", "locator": "text=Apparence"}, {"action": "click", "locator": "#apparence .interrupteur"}, {"action": "fill", "locator": "#taille", "value": "2"}],
+    "enregistrer": [{"action": "fill", "locator": "#nom", "value": "Dominique"}, {"action": "click", "locator": "#enregistrer"}, {"action": "fill", "locator": "#nom", "value": ""}, {"action": "click", "locator": "#enregistrer"}]
+  }
+}

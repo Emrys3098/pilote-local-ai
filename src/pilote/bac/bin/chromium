@@ -1,0 +1,4 @@
+#!/bin/bash
+# 29/11 : navigateur du bac à sable (Chromium de Playwright). Headless par défaut ; captures : --screenshot=f.png URL
+C="$(ls -d $HOME/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | tail -1)"
+exec "$C" --no-sandbox --disable-gpu --disable-crash-reporter --disable-breakpad "$@"
