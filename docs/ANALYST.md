@@ -57,8 +57,18 @@ In Pilote, the natural hook is `terminer_etape` (finish_step): refuse it while `
 and phone screenshots, game beauty jury, design review: see [PHOTO_AND_3D.md](PHOTO_AND_3D.md#a4-visual-judges-the-second-eye)).
 In the chat, the hook is the end of Qwen's answer, before it is shown, for image or site deliverables.
 
-## Status
+## In production on the author's station (wired, running every day)
 
-The specialised judges run in production on the author's station. This **generic** Analyst was written for this
-publication and is covered by offline tests with fake judges. It has **not yet been benchmarked with a real judge
-model**: running Gemma next to Qwen is memory-tight on this machine, so the first real runs will happen in a quiet window.
+| Where | Analyst / judge | Score | What happens below the bar | Code |
+|---|---|---|---|---|
+| **Pilote, watch apps** (Garmin) | measured layout check, then the **Gemma 4 jury** on the simulator screenshots vs the mock-up | **/10** + serious defects | `terminer_etape` **refused**, critique sent back to Qwen. After 2 refusals the step goes through and is logged | `src/tools/judges_watch_phone/garmin_audit.py`, `src/pilote/runner.py` (`_critique`, `garmin_critique`) |
+| **Pilote, phone apps** (PWA/APK) | same jury on Chromium phone-size screenshots | **/10** | same | `src/tools/judges_watch_phone/telephone.py` (`tel_critique`) |
+| **Pilote, web games** (last step) | **beauty jury**: Gemma 4, or Qwen-vision in a FRESH conversation that does not know it is judging its own game | **/10** | Qwen relaunched with the defects ("it looks amateur") | `src/pilote/runner.py` (`_beaute_barriere`, `_juge_qwen_vision`) |
+| **Pilote, any UI step** | empty or blank captures detected (< 2 KB or ≤ 3 colours) | — | refused | `runner.py` (`_capture_vide`) |
+| **Pilote, every step** | the runner checks itself that the tests passed after the last write | pass/fail | `terminer_etape` refused | `runner.py` |
+| **Design** | **jury** of several Gemma calls, temperature 0, fixed seed, measured contrast / fonts / overflow, no code given | **/10** averaged, agreement | verdict A_CORRIGER (to fix), critique to the developer (Qwen) | `src/tools/design/revue.py` |
+| **Chat** | **🔎 End check** (like a Claude Code *Stop hook*): Qwen announces success without proof → its final message is held back and it is relaunched with the reason | pass/relaunch | Qwen verifies before delivering (once per request) | `src/orchestrator/boucle_qwen.py`, `src/orchestrator/end_check_extract.py` |
+
+`standalone/analyst/analyst.py` is the **same principle extracted as one generic, English, reusable module**
+(image / website / code / text → /10 → deliver or relaunch), so that anyone can put it in front of their own local
+model. It is covered by offline tests with fake judges.

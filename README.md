@@ -84,6 +84,10 @@ give at most 4, a blank render at most 2. Below 8, or with any blocking defect, 
 critique** (what / expected / observed / severity, never the fix). If no judge returns a readable answer, the work
 is **not validated**. After 3 rounds, it escalates to DeepSeek → GPT-OSS or reports honestly to the human.
 
+On the station this runs **in production** inside Pilote: the Gemma jury /10 on watch and phone screenshots, the beauty jury /10
+for games, the design jury /10, and the chat's **🔎 end check** that relaunches Qwen when it claims success without proof.
+The standalone module is the same gate as one generic, reusable file.
+
 ➡ [`standalone/analyst/analyst.py`](standalone/analyst/analyst.py) · [`docs/ANALYST.md`](docs/ANALYST.md)
 
 ---
@@ -153,7 +157,8 @@ src/                         ← ORIGINAL code from the station (French comments
   orchestrator/              ← guardian, chat→Pilote switch, deferred tools, skills, speed, escalation extract
   monitoring/                ← 24/7 monitor
   training/                  ← scheduler + benches (agentic, 3D, CAD, games, Garmin, faithful copy, specialists, recognition)
-  tools/                     ← CAD/3D-printing server, Creation server (image/video/3D), Design server + Gemma review
+  tools/                     ← CAD/3D-printing server, Creation server (image/video/3D), Design server + Gemma review,
+                               watch & phone workshops with the Gemma /10 judge
 ```
 
 ## Honest notes
